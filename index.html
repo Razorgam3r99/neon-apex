@@ -55,7 +55,7 @@ for(let l of lamps){let d=l.d-((distance*.3)%210);if(d< -8)d+=210;let x0=center(
 for(let d=8;d<265;d+=22){let c=center(d);box(c-6.65,.35,-d,.28,.7,.35,colors.edge,.4);box(c+6.65,.35,-d,.28,.7,.35,colors.edge,.4)}
 }
 function scene(){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let eye=[center(12)+lateral*.3,5.4,10.8],target=[center(-12)+lateral*.12,.5,-15];let view=look(eye,target,[0,1,0]),proj=persp(PI/3,canvas.width/canvas.height,.1,340),vp=mul(proj,view);gl.uniformMatrix4fv(loc.VP,false,new Float32Array(vp));gl.uniform3fv(loc.eye,eye);
-let night=weather===0||weather===2;box(0,-.5,-130,300,1,320,[.018,.032,.055,1]);worldObjects();
+let night=weather===0||weather===2;box(0,-1,-130,300,1,320,[.018,.032,.055,1]);worldObjects();
 for(let r of rivals){let d=r.d;if(d> -5&&d<280)car(center(d)+r.lane,d*-1,r.color,false,Math.sin(elapsed+r.phase)*.15)}
 car(center(0)+lateral,0,colors.pink,true,steer);
 if(weather===1||weather===3){gl.disable(gl.CULL_FACE);for(let i=0;i<75;i++){let xx=((i*37+elapsed*19)%44)-22,zz=-((i*23+elapsed*75)%220);box(xx,4+((i*13)%8),zz,.018,.8,.018,[.35,.7,.9,1],.1)}gl.enable(gl.CULL_FACE)}
